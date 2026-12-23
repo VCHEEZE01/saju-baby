@@ -769,7 +769,6 @@ body.gate-open .app{filter:blur(5px) saturate(.92);pointer-events:none;user-sele
   <footer class="foot">
     <p class="disclaimer">전통 명리학 원리를 활용한 심심풀이·오락용 앱이에요. 어떤 선택이든 재미로만 봐 주세요!</p>
     <p class="foot-brand">핼로 베이비? ㅎㅎ</p>
-    <button type="button" class="linkbtn" id="btnReplay">제작자 김태윤님 퀴즈 다시 풀기</button>
   </footer>
 </div>
 
@@ -3041,11 +3040,6 @@ function bindEvents(){
     $('gqHintBtn').textContent = gateState.hintOn ? '힌트 숨기기' : '힌트 보기';
   });
   $('gqGo').addEventListener('click', finishGate);
-  $('btnReplay').addEventListener('click', function(){
-    setQuizUnlocked(false);
-    applyLockState();
-    showGate('replay');
-  });
   document.addEventListener('keydown', function(e){
     if (e.key !== 'Escape') return;
     if (state.shareOpen){ closeShareSheet(); return; }

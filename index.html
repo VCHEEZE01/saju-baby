@@ -573,7 +573,7 @@ body.gate-open .app{filter:blur(5px) saturate(.92);pointer-events:none;user-sele
           <div class="form-grid">
             <div class="field">
               <label for="inNick">별명</label>
-              <input class="input" id="inNick" name="nick" type="text" maxlength="12" autocomplete="nickname" placeholder="예: 길동이">
+              <input class="input" id="inNick" name="nick" type="text" maxlength="12" autocomplete="nickname" placeholder="예: 닉네임">
             </div>
             <div class="field">
               <label for="inBirth">생년월일 (양력)</label>
@@ -1508,7 +1508,7 @@ var BUZI = [
 ];
 
 /* ══════════════ 프로필·친구 데이터 저장 ══════════════ */
-var EXAMPLE = { nick: '홍길동', birth: '1996-05-07', hour: '', isExample: true };
+var EXAMPLE = { nick: '산타카리나', birth: '2000-04-11', hour: '', isExample: true };
 var SAMPLE_FRIENDS = [
   {n: '하늘', d: '1999-03-21', h: ''},
   {n: '콩이', d: '1999-09-09', h: ''},
@@ -1588,7 +1588,7 @@ function renderProfileCard(){
   var banner = $('profileBanner');
   if (p.isExample){
     banner.className = 'profile-banner';
-    banner.innerHTML = '<b>예시 프로필</b> 홍길동 · 1996-05-07 — 내 생일을 넣으면 바로 바뀌어요!';
+    banner.innerHTML = '<b>예시 프로필</b> 산타카리나 · 2000-04-11 — 내 생일을 넣으면 바로 바뀌어요!';
   } else {
     banner.className = 'profile-banner is-mine';
     banner.innerHTML = '<b>내 프로필</b>로 보고 있어요 — 바꾸려면 다시 넣고 <b>사주풀이 받기</b>!';

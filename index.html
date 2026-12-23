@@ -904,39 +904,36 @@ var QUIZZES = [
   }
 ];
 
-/* ══════════════ 저장소 (localStorage/sessionStorage 불가여도 동작) ══════════════ */
+/* ══════════════ 저장소 (페이지 메모리 전용 — 새로고침·재접속 시 항상 초기 상태로 시작) ══════════════ */
 var NS = 'sajubaby:v1:';
 var mem = {};
 var store = {
   get: function(k){
-    var v = null;
-    try { v = window.localStorage.getItem(NS + k); } catch(e){}
-    if (v === null && Object.prototype.hasOwnProperty.call(mem, k)) v = mem[k];
-    return v;
+    return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
   },
-  set: function(k, v){ mem[k] = v; try { window.localStorage.setItem(NS + k, v); } catch(e){} },
-  del: function(k){ delete mem[k]; try { window.localStorage.removeItem(NS + k); } catch(e){} },
-  keys: function(){
-    var out = Object.keys(mem);
-    try {
-      var ls = window.localStorage;
-      for (var i = 0; i < ls.length; i++){
-        var k = ls.key(i);
-        if (k && k.indexOf(NS) === 0){
-          var short = k.slice(NS.length);
-          if (out.indexOf(short) < 0) out.push(short);
-        }
-      }
-    } catch(e){}
-    return out;
-  }
+  set: function(k, v){ mem[k] = v; },
+  del: function(k){ delete mem[k]; },
+  keys: function(){ return Object.keys(mem); }
 };
 var sessMem = {};
 var session = {
-  get: function(k){ var v = null; try { v = window.sessionStorage.getItem(NS + k); } catch(e){} if (v === null && Object.prototype.hasOwnProperty.call(sessMem, k)) v = sessMem[k]; return v; },
-  set: function(k, v){ sessMem[k] = v; try { window.sessionStorage.setItem(NS + k, v); } catch(e){} },
-  del: function(k){ delete sessMem[k]; try { window.sessionStorage.removeItem(NS + k); } catch(e){} }
+  get: function(k){ return Object.prototype.hasOwnProperty.call(sessMem, k) ? sessMem[k] : null; },
+  set: function(k, v){ sessMem[k] = v; },
+  del: function(k){ delete sessMem[k]; }
 };
+/* 이전 버전이 브라우저 저장소에 남긴 값이 있으면 지워 둔다 (읽지도, 쓰지도 않음) */
+try {
+  [window.localStorage, window.sessionStorage].forEach(function(st){
+    try {
+      var drop = [];
+      for (var i = 0; i < st.length; i++){
+        var k = st.key(i);
+        if (k && k.indexOf(NS) === 0) drop.push(k);
+      }
+      drop.forEach(function(k){ st.removeItem(k); });
+    } catch(e){}
+  });
+} catch(e){}
 
 /* ══════════════ 기본 상수 (천간·지지·오행·십성·12운성·신살) ══════════════ */
 var STEMS = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
@@ -3058,6 +3055,8 @@ function bindEvents(){
 
 /* ══════════════ 시작 ══════════════ */
 function init(){
+  // 뒤로가기 등으로 bfcache에서 되살아난 경우에도 초기 상태로 다시 연다
+  window.addEventListener('pageshow', function(e){ if (e.persisted) window.location.reload(); });
   fillHourSelect($('inHour'));
   fillHourSelect($('fHour'));
   state.profile = loadProfile();
